@@ -125,14 +125,12 @@ epistemic-standards violation, not a marketing shortcut.
   here (an optional field on the checkout object), but because extensions attach
   at session level rather than per item, it must carry a **mapping** — line-item
   identifier → Kontablo UUID — rather than annotating items in place.
-- **Contribution drafted and staged:** `standards/acp-sep135-mcp-transport-comment.md`
-  (comment on SEP #135) and `standards/acp-accounting-semantics-extension.md`
+- **Contribution drafted and staged:** `docs/standards/acp-sep135-mcp-transport-comment.md`
+  (comment on SEP #135) and `docs/standards/acp-accounting-semantics-extension.md`
   (an `accounting_semantics` extension RFC, deliberately ontology-neutral). Both
   carry a FIRE WHEN gate — not to be posted before the spoke-1 paper has a DOI,
   because a contribution that can cite a published result is a different document
-  from one that cannot. They live outside `docs/` on purpose: GitHub Pages serves
-  that tree byte-for-byte, so anything under it is published on merge regardless
-  of the gate.
+  from one that cannot.
 - **Next action — this is the cheapest high-leverage move on the board.**
   SEP #135 is `proposal` and open. An open proposal is the moment an outside
   contributor has influence; once it merges, the window narrows to filing a new

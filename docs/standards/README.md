@@ -4,25 +4,19 @@ Drafts of contributions Kontablo makes **to other people's standards**. Distinct
 from `docs/adr/` (our own decisions) and `docs/strategy/protocol-compatibility-register.md`
 (the state of the landscape).
 
-This directory exists because [ADR-017](../docs/adr/017-agent-protocol-adoption-policy.md)
+This directory exists because [ADR-017](../adr/017-agent-protocol-adoption-policy.md)
 rule 4 makes standards participation a first-class activity rather than
 overhead: for the commerce/settlement layer, where Kontablo is **not a
 participant**, a spec contribution is the highest-leverage move available and
 costs no engineering.
 
-## Why drafts live here — public, but outside the published site
+## Why drafts live here, in the public tree
 
 A proposal to a public standard is a public act, so there is nothing to protect
 by hiding it — and a dated, versioned draft in a public repository establishes
 priority on the idea even if the proposal is never accepted. That is the main
 value to bank on: **most outside contributions to a large-vendor standard do not
 merge**, and the draft has to be worth writing anyway.
-
-They live outside `docs/` all the same. GitHub Pages serves `docs/` with
-`.nojekyll`, so every file there is published byte-for-byte on the project site
-the moment it merges, with no rendered page around it. Being public on GitHub is
-the point; being *served by the site* before a draft's FIRE WHEN gate is
-satisfied is not.
 
 The *targeting and timing* of outreach is a different matter and stays in the
 gitignored `docs/internal/` playbook. This directory holds the technical
