@@ -45,11 +45,27 @@ there first: paper revisions, standards drafts, research artefacts, refactors.
 Topic branches do not target `main`. This is the rule the repository was already
 following in spirit through stacked branches; it is now the rule in fact.
 
-**3. `features` carries the same enforcement as `main`.** `verify` required and
+**3. `features` carries the same enforcement as `main`, with one declared
+difference: no approving review.** On both branches: `verify` required and
 strict (branches must be up to date before merging), pull request required,
-conversation resolution required, no force-push, no deletion. An integration
-branch without the gate is a place where work goes to avoid being checked —
-which is worse than having no integration branch at all.
+conversation resolution required, no force-push, no deletion. `main`
+additionally requires one approving review and does not allow administrators to
+bypass it; `features` requires zero approvals.
+
+The asymmetry is deliberate, not a weakening. GitHub does not permit
+self-approval, so on `main` the approving review is obtained from a second
+identity used as approver — the point being that the convergence decision is
+signed by someone other than its author, which is the decision that deserves a
+second signature. Requiring the same on `features` would make every in-progress
+merge depend on that second identity, and a gate that is routinely in the way is
+a gate that gets bypassed.
+
+**Operational prerequisite:** while `main` requires an approval, a second
+collaborator with write access must exist, or `main` cannot be merged at all —
+including by its only maintainer.
+
+An integration branch without the gate is a place where work goes to avoid being
+checked — which is worse than having no integration branch at all.
 
 **4. The convergence criterion is explicit and checkable.** All three of these,
 not a judgement call:
