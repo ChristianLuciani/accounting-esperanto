@@ -88,6 +88,24 @@ names for the protocol register ("a stale register is worse than none").
 Dependabot PRs target `main` and are merged there when `verify` passes. A
 security fix must not wait for a paper to be published.
 
+**7. Who merges what.** An agent session works in its own worktree and branch and
+opens the pull request as itself. Merges into `features` may be performed by the
+session once `verify` is green and the threads are resolved — integration is
+reversible and the branch is protected. `main` is merged only by the maintainer,
+after the approving review rule 3 requires.
+
+That division is the point, not an administrative detail. ADR-008 states that the
+agent proposes and the human disposes; rule 3 is where that stops being a
+sentence in a document and becomes a permission the platform enforces. The
+approval cannot be produced by the party whose work it covers, which is exactly
+the property ADR-008 claims and previously could only describe.
+
+It also means the approval has an identity prerequisite. A session running under
+the maintainer's own credentials authors pull requests *as the maintainer*, and
+self-approval is impossible — so the gate deadlocks on every PR, including the
+one that introduces this ADR. The second collaborator rule 3 requires is, in
+practice, the agent's own identity, with write access.
+
 ## Consequences
 
 **Easier.** Work becomes mergeable without being release-ready. Twelve PRs that
